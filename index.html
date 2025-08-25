@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="h-[100vh] flex flex-col justify-center items-center bg-[#F4F5F7] ">
+
+    <div class="h-[130px] w-[300px] bg-[url(./image/bg.png)] flex justify-center items-center">
+        <img src="./image/Group.png" alt="">
+    </div>
+ 
+    <form class="p-8 border max-w-[300px] max-h-[317px] rounded-lg bg-white">
+        <label class="font-semibold" for="">Mobile Number</label>
+        <br>
+        <input class="w-full rounded-3xl p-[8px] mt-[12px] mb-[16px] opacity-50 bg-[#F4F5F7]" type="text" placeholder="Enter your number" name="" id="mobile-Number">
+        <br>
+        <label class="font-semibold" for="">4 Digit Pin</label>
+        <br>
+        <input class="w-full rounded-3xl p-[8px] mt-[12px] opacity-50 bg-[#F4F5F7]" type="text" placeholder="Enter 4 Digit Pin" name="" id="pin-Number">
+        <br>
+        <button id="loginButton" class="w-full bg-[#0874F2] text-[#ffffff] p-[8px] rounded-3xl mt-[16px] font-semibold">Login</button>
+    </form>
+
+    <script src="./index.js"></script>
+</body>
+</html>

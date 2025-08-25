@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-[#F4F5F7] h-[100vh]">
+    <section class="header-and-hero px-3 bg-white rounded-2xl max-w-lg mx-auto">
+    <!-- header -->
+        <div class="border-b-1 border-gray-400 p-3 min-h-[50px] flex justify-between items-center max-w-lg mx-auto">
+        <div class="flex">
+        <img class="h-[50px]" src="./image/Group.png" alt="">
+        <div class="ml-3">
+            <h2 class="font-bold">$ <span id="available-balance">45000</span></h2>
+            <p class="text-[#08080880]">Available Balance</p>
+        </div>
+        </div>
+        <div>
+            <button id="logout-btn" class="btn text-[#08080880]"><i class="fa-solid fa-arrow-right-from-bracket rotate-180"></i>Log Out</button>
+        </div>
+    </div>
+
+    <!-- welcome -->
+    <div class="max-w-lg mx-auto mt-8">
+        <h1 class="text-2xl font-bold">🔥 Welcome to Payooo!</h1>
+        <p class="text-[#08080880]">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
+    </div>
+
+    <!-- card -->
+    <section class="mx-auto mt-8 gap-4 min-h-[240px] grid grid-cols-3 grid-rows-2 pb-8">
+        <div id="add-money-toggle" class="form-btn border-2 border-gray-400 text-center p-3 rounded-lg flex flex-col  justify-center">
+            <img class="mx-auto" src="./image/wallet1.png" alt="">
+            <h5>Add Money</h5>
+        </div>
+        <div id="cashout-money-toggle" class="form-btn border-2 border-gray-400 text-center p-3 rounded-lg flex flex-col  justify-center">
+            <img class="mx-auto" src="./image/send1.png" alt="">
+            <h5>Cashout</h5>
+        </div>
+        <div id="transfer-money-toggle" class="form-btn border-2 border-gray-400 text-center rounded-lg flex flex-col  justify-center">
+            <img class="mx-auto" src="./image/money1.png" alt="">
+            <h5>Transfer Money</h5>
+        </div>
+        <div id="get-money-toggle" class="form-btn border-2 border-gray-400 text-center p-3 rounded-lg flex flex-col  justify-center">
+            <img class="mx-auto" src="./image/bonus1.png" alt="">
+            <h5>Get Bonus</h5>
+        </div>
+        <div id="pay-money-toggle" class="form-btn border-2 border-gray-400 text-center p-3 rounded-lg flex flex-col  justify-center">
+            <img class="mx-auto" src="./image/purse1.png" alt="">
+            <h5>Pay Bill</h5>
+        </div>
+        <div id="transaction-money-toggle" class="form-btn border-2 border-gray-400 text-center p-3 rounded-lg flex flex-col  justify-center ">
+            <img class="mx-auto" src="./image/transaction1.png" alt="">
+            <h5 class="flex justify-center">Transactions</h5>
+        </div>
+    </section>
+    </section>
+
+    <section class="pt-8 bg-[#F4F5F7]" >
+        <!-- Add money -->
+    <section class="toggle-form" id="add-money-section"  style="display: none;">
+        
+                <h1 class="max-w-[485px] text-start mx-auto text-[18px] font-semibold bottom-2 px-3 pb-5 ">Add Money</h1>
+           
+        <div class="py-3 max-w-lg px-3 mx-auto rounded-2xl bg-white">
+                <div>
+                    <h1 class="font-medium">Select A Bank</h1>
+                <select id="bank" class="select w-full rounded-3xl mt-[6px] opacity-50 bg-[#F4F5F7]">
+                    <option  disabled selected>Pick a Bank</option>
+                    <option>SONALI Bank</option>
+                    <option>RUPALI BANK</option>
+                    <option>BANGLADESH BANK</option>
+                </select>
+                </div>
+
+                <div class="mt-[12px]">
+                    <h1 class="font-medium">Bank Account Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 11 digit account number" type="text" name="" id="account-number">
+                </div>
+                
+                <div class="mt-[12px] ">
+                    <h1 class="font-medium">Amount to Add</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Add Amount to withdraw" type="text" name="" id="add-amount">
+                </div>
+
+                <div class="mt-[12px] ">
+                    <h1 class="font-medium">Pin Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 4 digit pin number" type="text" name="" id="add-pin">
+                </div>
+            </form>
+            <button id="add-money" class="w-full bg-[#0874F2] text-[#ffffff] p-[8px] rounded-3xl mt-[16px] font-semibold">Add Money</button>
+        </div>
+    </section>
+
+    <!-- CashOut -->
+     <section class="toggle-form" style="display: none;" id="cashout-money-section" >
+        
+        <h1 class="max-w-[485px] text-start mx-auto text-[18px] font-semibold bottom-2 px-3 pb-5 ">Cash Out</h1>
+           
+        <div class="py-3 max-w-lg px-3 mx-auto rounded-2xl bg-white">
+
+                <div class="mt-[12px]">
+                <h1 class="font-medium">Agent Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 11 digit number" type="text" name="" id="withdraw-account-number">
+                </div>
+                
+                <div class="mt-[12px] ">
+                <h1 class="font-medium">Amount</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Add Amount to withdraw" type="text" name="" id="withdraw-add-amount">
+                </div>
+
+                <div class="mt-[12px] ">
+                <h1 class="font-medium">Pin Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 4 digit pin number" type="text" name="" id="withdraw-add-pin">
+                </div>
+            </form>
+            <button id="withdraw-money" class="w-full bg-[#0874F2] text-[#ffffff] p-[8px] rounded-3xl mt-[16px] font-semibold">Withdraw Money</button>
+        </div>
+     </section>
+    <!-- Transfer Money -->
+     <section class="toggle-form" style="display: none;" id="transfer-money-section" >
+        
+        <h1 class="max-w-[485px] text-start mx-auto text-[18px] font-semibold bottom-2 px-3 pb-5 ">Transfer Money</h1>
+           
+        <div class="py-3 max-w-lg px-3 mx-auto rounded-2xl bg-white">
+
+                <div class="mt-[12px]">
+                <h1 class="font-medium">User Account Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 11 digit number" type="text" name="" id="transfer-account-number">
+                </div>
+                
+                <div class="mt-[12px] ">
+                <h1 class="font-medium">Amount</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Add Amount to withdraw" type="text" name="" id="transfer-add-amount">
+                </div>
+
+                <div class="mt-[12px] ">
+                <h1 class="font-medium">Pin Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 4 digit pin number" type="text" name="" id="transfer-add-pin">
+                </div>
+            </form>
+            <button id="transfer-money" class="w-full bg-[#0874F2] text-[#ffffff] p-[8px] rounded-3xl mt-[16px] font-semibold">Sent Now</button>
+        </div>
+     </section>
+
+    <!-- Get Bonus -->
+     <section class="toggle-form" style="display: none;" id="coupon-money-section" >
+        
+        <h1 class="max-w-[485px] text-start mx-auto text-[18px] font-semibold bottom-2 px-3 pb-5 ">Get Bonus</h1>
+           
+        <div class="py-3 max-w-lg px-3 mx-auto rounded-2xl bg-white">
+
+                <div class="mt-[12px]">
+                <h1 class="font-medium">Enter Bonus Coupon</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Your coupon: Iam a cow" type="text" name="" id="coupon">
+                </div>
+                
+            <button id="coupon-money" class="w-full bg-[#0874F2] text-[#ffffff] p-[8px] rounded-3xl mt-[16px] font-semibold">Sent Now</button>
+        </div>
+     </section>
+
+     <!-- Pay Bill -->
+     <section class="toggle-form" style="display: none;" id="pay-money-section" >
+        
+                <h1 class="max-w-[485px] text-start mx-auto text-[18px] font-semibold bottom-2 px-3  pb-5 ">Pay Bill</h1>
+           
+        <div class="py-3 max-w-lg px-3 mx-auto rounded-2xl bg-white">
+                <div>
+                    <h1 class="font-medium">Select to pay</h1>
+                <select id="pay-bank" class="select w-full rounded-3xl mt-[6px] opacity-50 bg-[#F4F5F7]">
+                    <option  disabled selected>select bank</option>
+                    <option>SONALI Bank</option>
+                    <option>RUPALI BANK</option>
+                    <option>BANGLADESH BANK</option>
+                </select>
+                </div>
+
+                <div class="mt-[12px]">
+                    <h1 class="font-medium">Biller Account Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 11 digit account number" type="text" name="" id="pay-number">
+                </div>
+                
+                <div class="mt-[12px] ">
+                    <h1 class="font-medium">Amount to Add</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Add Amount to withdraw" type="text" name="" id="pay-amount">
+                </div>
+
+                <div class="mt-[12px] ">
+                    <h1 class="font-medium">Pin Number</h1>
+                <input class="w-full rounded-3xl p-[8px] mt-[6px] opacity-50 bg-[#F4F5F7]" placeholder="Enter 4 digit pin number" type="text" name="" id="pay-pin">
+                </div>
+            </form>
+            <button id="pay-money" class="w-full bg-[#0874F2] text-[#ffffff] p-[8px] rounded-3xl mt-[16px] font-semibold">Pay Now</button>
+        </div>
+    </section>
+
+    <!-- transaction -->
+    <section  class="toggle-form" id="transaction-money-section">
+
+        <div class="max-w-[485px] mx-auto px-4 pb-5 flex justify-between items-center" >
+        <div>
+            <h1 class=" mx-auto text-[18px] font-semibold bottom-2 ">Transactions History</h1>
+        </div>
+        <div id="delete">
+            <p class=" mx-auto font-light bottom-2 ">Delete All</p>
+        </div>
+        </div>    
+
+        <div id="transaction-card" class="space-y-2">
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Add Money</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Add Money</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Cash Out</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Add Money</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Cash Out</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Cash Out</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+            <div class="space-y-2">
+            <div class="flex justify-between max-w-[490px] p-3 bg-white mx-auto">
+
+            <div class="flex ">
+                <div class="mr-3 flex items-center">
+                    <img class="w-8" src="./image/wallet1.png" alt="">
+                </div>
+            <div>
+                <h1>Add Money</h1>
+                <p>Yesterday</p>
+            </div>
+            </div>
+
+            <div class="flex items-center">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div> 
+        </div>
+        </div>
+
+    </section>
+
+    <script src="./index2.js"></script>
+</body>
+</html>
